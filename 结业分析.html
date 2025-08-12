@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学员结业分析报告</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f0ff 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 150, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(120deg, #1a5fb4 0%, #2d7bc6 100%);
+            color: white;
+            padding: 35px 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ffcc00;
+            color: #1a3a6e;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transform: rotate(5deg);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+        
+        .student-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 25px 20px;
+            background: #f8fbff;
+            border-bottom: 1px solid #e1ecff;
+        }
+        
+        .info-card {
+            text-align: center;
+            min-width: 160px;
+            position: relative;
+        }
+        
+        .info-card i {
+            font-size: 2.5rem;
+            color: #1a5fb4;
+            margin-bottom: 10px;
+        }
+        
+        .info-card h3 {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 5px;
+        }
+        
+        .editable-field {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .editable-field input {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #1a3a6e;
+            border: none;
+            background: transparent;
+            text-align: center;
+            width: 100%;
+            padding: 5px;
+            border-bottom: 2px dashed #ccc;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        .editable-field input:focus {
+            border-bottom: 2px solid #1a5fb4;
+            background: rgba(26, 95, 180, 0.05);
+            border-radius: 4px;
+        }
+        
+        .editable-field::after {
+            content: '\f044';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.8rem;
+            color: #7a92b0;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .editable-field:hover::after {
+            opacity: 1;
+        }
+        
+        .section {
+            padding: 30px 40px;
+        }
+        
+        .section-title {
+            font-size: 1.6rem;
+            color: #1a5fb4;
+            margin: 25px 0 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e6f0ff;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 12px;
+            background: #e6f0ff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a5fb4;
+        }
+        
+        .knowledge-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin: 25px 0 35px;
+        }
+        
+        .knowledge-section {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-header {
+            background: #1a5fb4;
+            color: white;
+            padding: 15px 20px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-header i {
+            margin-right: 10px;
+        }
+        
+        .rational-numbers {
+            background: linear-gradient(120deg, #1a5fb4 0%, #3a8de0 100%);
+        }
+        
+        .algebraic-expressions {
+            background: linear-gradient(120deg, #d35400 0%, #e67e22 100%);
+        }
+        
+        .knowledge-items {
+            padding: 0;
+        }
+        
+        .knowledge-item {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            padding: 16px 20px;
+            align-items: center;
+            border-bottom: 1px solid #f0f5ff;
+        }
+        
+        .rational-numbers .knowledge-item:nth-child(even) {
+            background: #e6f0ff;
+        }
+        
+        .rational-numbers .knowledge-item:nth-child(odd) {
+            background: #f0f7ff;
+        }
+        
+        .algebraic-expressions .knowledge-item:nth-child(even) {
+            background: #fef0e6;
+        }
+        
+        .algebraic-expressions .knowledge-item:nth-child(odd) {
+            background: #fef8f3;
+        }
+        
+        .knowledge-item:hover {
+            background: rgba(255, 255, 255, 0.7) !important;
+        }
+        
+        .mastery-level {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .level-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .level-option input[type="radio"] {
+            transform: scale(1.6);
+            cursor: pointer;
+            accent-color: #1a5fb4;
+        }
+        
+        .level-option label {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .editable-cell {
+            position: relative;
+            padding-right: 10px;
+        }
+        
+        .editable-cell input {
+            width: 100%;
+            padding: 8px 10px;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 1rem;
+            color: #333;
+            border-bottom: 1px dashed #ccc;
+            outline: none;
+        }
+        
+        .editable-cell input:focus {
+            background: rgba(255, 255, 255, 0.7);
+            border-bottom: 1px solid #1a5fb4;
+            border-radius: 4px;
+        }
+        
+        .advice-section {
+            background: #fffaf0;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 1px solid #ffecb3;
+            box-shadow: 0 5px 15px rgba(255, 204, 0, 0.1);
+        }
+        
+        .advice-section h3 {
+            color: #d35400;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .advice-section h3 i {
+            margin-right: 10px;
+            color: #ff9900;
+        }
+        
+        .advice-item {
+            margin-bottom: 20px;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .advice-item i {
+            position: absolute;
+            left: 0;
+            top: 5px;
+            color: #1a5fb4;
+            background: #e6f0ff;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+        
+        .advice-item h4 {
+            color: #1a5fb4;
+            margin-bottom: 8px;
+        }
+        
+        .editable-text {
+            position: relative;
+            width: 100%;
+        }
+        
+        .editable-text textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 10px 12px;
+            border: 1px dashed #ccc;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: inherit;
+            color: #555;
+            line-height: 1.7;
+            background: rgba(255, 255, 255, 0.7);
+            resize: vertical;
+            transition: all 0.3s;
+        }
+        
+        .editable-text textarea:focus {
+            border: 1px solid #1a5fb4;
+            background: white;
+            box-shadow: 0 0 10px rgba(26, 95, 180, 0.15);
+            outline: none;
+        }
+        
+        .teacher-message {
+            background: linear-gradient(to right, #f8fbff, #ffffff);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 35px 0;
+            border-left: 5px solid #1a5fb4;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .teacher-message h3 {
+            color: #1a5fb4;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .teacher-message h3 i {
+            margin-right: 10px;
+            color: #ff9900;
+        }
+        
+        .signature {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px dashed #c5d7f0;
+        }
+        
+        .signature div {
+            font-weight: 500;
+            color: #1a5fb4;
+        }
+        
+        .signature .date {
+            font-style: italic;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #7a92b0;
+            font-size: 0.95rem;
+            border-top: 1px solid #e6f0ff;
+            background: #f8fbff;
+        }
+        
+        .edit-notice {
+            text-align: center;
+            padding: 10px;
+            background: #e6f0ff;
+            color: #1a5fb4;
+            font-size: 0.9rem;
+            border-radius: 5px;
+            margin: 0 40px 20px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .action-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(120deg, #1a5fb4 0%, #2d7bc6 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(26, 95, 180, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 95, 180, 0.4);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #1a5fb4;
+            border: 2px solid #1a5fb4;
+        }
+        
+        .btn-secondary:hover {
+            background: #f0f6ff;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 25px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 25px 20px;
+            }
+            
+            .student-info {
+                gap: 15px;
+            }
+            
+            .knowledge-item {
+                padding: 12px 15px;
+                font-size: 0.95rem;
+            }
+            
+            .info-card {
+                min-width: 140px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .mastery-level {
+                gap: 8px;
+            }
+            
+            .level-option label {
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="badge">结业报告</div>
+            <h1>学员结业分析报告</h1>
+            <p>助力学习成长，开启新征程</p>
+        </div>
+        
+        <div class="edit-notice">
+            <i class="fas fa-edit"></i> 点击任何内容区域进行编辑
+        </div>
+        
+        <div class="student-info">
+            <div class="info-card">
+                <i class="fas fa-user-graduate"></i>
+                <h3>姓名</h3>
+                <div class="editable-field">
+                    <input type="text" id="student-name" value="季陶宇">
+                </div>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-venus-mars"></i>
+                <h3>性别</h3>
+                <div class="editable-field">
+                    <input type="text" id="student-gender" value="男">
+                </div>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>年级</h3>
+                <div class="editable-field">
+                    <input type="text" id="student-grade" value="初一">
+                </div>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-star"></i>
+                <h3>综合评级</h3>
+                <div class="editable-field">
+                    <input type="text" id="student-rating" value="A-">
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-book-open"></i>
+                所学内容及掌握程度
+            </div>
+            
+            <div class="knowledge-grid">
+                <!-- 有理数部分 -->
+                <div class="knowledge-section rational-numbers">
+                    <div class="section-header">
+                        <i class="fas fa-calculator"></i>
+                        有理数部分
+                    </div>
+                    <div class="knowledge-items">
+                        <div class="knowledge-item">
+                            <div class="editable-cell">
+                                <input type="text" value="去括号能力">
+                            </div>
+                            <div class="mastery-level">
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-1" id="mastery-1-1">
+                                    <label for="mastery-1-1">一般</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-1" id="mastery-1-2">
+                                    <label for="mastery-1-2">良好</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-1" id="mastery-1-3" checked>
+                                    <label for="mastery-1-3">熟练</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="knowledge-item">
+                            <div class="editable-cell">
+                                <input type="text" value="混合运算能力">
+                            </div>
+                            <div class="mastery-level">
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-2" id="mastery-2-1" checked>
+                                    <label for="mastery-2-1">一般</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-2" id="mastery-2-2">
+                                    <label for="mastery-2-2">良好</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-2" id="mastery-2-3">
+                                    <label for="mastery-2-3">熟练</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="knowledge-item">
+                            <div class="editable-cell">
+                                <input type="text" value="相反数概念理解">
+                            </div>
+                            <div class="mastery-level">
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-3" id="mastery-3-1">
+                                    <label for="mastery-3-1">一般</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-3" id="mastery-3-2" checked>
+                                    <label for="mastery-3-2">良好</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-3" id="mastery-3-3">
+                                    <label for="mastery-3-3">熟练</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="knowledge-item">
+                            <div class="editable-cell">
+                                <input type="text" value="相反数与数轴">
+                            </div>
+                            <div class="mastery-level">
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-4" id="mastery-4-1">
+                                    <label for="mastery-4-1">一般</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-4" id="mastery-4-2">
+                                    <label for="mastery-4-2">良好</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-4" id="mastery-4-3" checked>
+                                    <label for="mastery-4-3">熟练</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="knowledge-item">
+                            <div class="editable-cell">
+                                <input type="text" value="绝对值的非负性">
+                            </div>
+                            <div class="mastery-level">
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-5" id="mastery-5-1">
+                                    <label for="mastery-5-1">一般</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-5" id="mastery-5-2" checked>
+                                    <label for="mastery-5-2">良好</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-5" id="mastery-5-3">
+                                    <label for="mastery-5-3">熟练</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="knowledge-item">
+                            <div class="editable-cell">
+                                <input type="text" value="绝对值的代数意义">
+                            </div>
+                            <div class="mastery-level">
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-6" id="mastery-6-1" checked>
+                                    <label for="mastery-6-1">一般</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-6" id="mastery-6-2">
+                                    <label for="mastery-6-2">良好</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-6" id="mastery-6-3">
+                                    <label for="mastery-6-3">熟练</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="knowledge-item">
+                            <div class="editable-cell">
+                                <input type="text" value="绝对值的几何意义">
+                            </div>
+                            <div class="mastery-level">
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-7" id="mastery-7-1">
+                                    <label for="mastery-7-1">一般</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-7" id="mastery-7-2" checked>
+                                    <label for="mastery-7-2">良好</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-7" id="mastery-7-3">
+                                    <label for="mastery-7-3">熟练</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="knowledge-item">
+                            <div class="editable-cell">
+                                <input type="text" value="数轴的动点问题">
+                            </div>
+                            <div class="mastery-level">
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-8" id="mastery-8-1">
+                                    <label for="mastery-8-1">一般</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-8" id="mastery-8-2">
+                                    <label for="mastery-8-2">良好</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-8" id="mastery-8-3" checked>
+                                    <label for="mastery-8-3">熟练</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 代数式与整式部分 -->
+                <div class="knowledge-section algebraic-expressions">
+                    <div class="section-header">
+                        <i class="fas fa-square-root-alt"></i>
+                        代数式与整式部分
+                    </div>
+                    <div class="knowledge-items">
+                        <div class="knowledge-item">
+                            <div class="editable-cell">
+                                <input type="text" value="单项式多项式同类项概念">
+                            </div>
+                            <div class="mastery-level">
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-9" id="mastery-9-1" checked>
+                                    <label for="mastery-9-1">一般</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-9" id="mastery-9-2">
+                                    <label for="mastery-9-2">良好</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-9" id="mastery-9-3">
+                                    <label for="mastery-9-3">熟练</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="knowledge-item">
+                            <div class="editable-cell">
+                                <input type="text" value="整式化简">
+                            </div>
+                            <div class="mastery-level">
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-10" id="mastery-10-1" checked>
+                                    <label for="mastery-10-1">一般</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-10" id="mastery-10-2">
+                                    <label for="mastery-10-2">良好</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-10" id="mastery-10-3">
+                                    <label for="mastery-10-3">熟练</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="knowledge-item">
+                            <div class="editable-cell">
+                                <input type="text" value="整式无解问题">
+                            </div>
+                            <div class="mastery-level">
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-11" id="mastery-11-1">
+                                    <label for="mastery-11-1">一般</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-11" id="mastery-11-2" checked>
+                                    <label for="mastery-11-2">良好</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-11" id="mastery-11-3">
+                                    <label for="mastery-11-3">熟练</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="knowledge-item">
+                            <div class="editable-cell">
+                                <input type="text" value="代数与几何">
+                            </div>
+                            <div class="mastery-level">
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-12" id="mastery-12-1">
+                                    <label for="mastery-12-1">一般</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-12" id="mastery-12-2">
+                                    <label for="mastery-12-2">良好</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-12" id="mastery-12-3" checked>
+                                    <label for="mastery-12-3">熟练</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="knowledge-item">
+                            <div class="editable-cell">
+                                <input type="text" value="一元一次方程列式">
+                            </div>
+                            <div class="mastery-level">
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-13" id="mastery-13-1">
+                                    <label for="mastery-13-1">一般</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-13" id="mastery-13-2" checked>
+                                    <label for="mastery-13-2">良好</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-13" id="mastery-13-3">
+                                    <label for="mastery-13-3">熟练</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="knowledge-item">
+                            <div class="editable-cell">
+                                <input type="text" value="一元一次方程计算（去分母）">
+                            </div>
+                            <div class="mastery-level">
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-14" id="mastery-14-1" checked>
+                                    <label for="mastery-14-1">一般</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-14" id="mastery-14-2">
+                                    <label for="mastery-14-2">良好</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-14" id="mastery-14-3">
+                                    <label for="mastery-14-3">熟练</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="knowledge-item">
+                            <div class="editable-cell">
+                                <input type="text" value="一元一次方程实际应用">
+                            </div>
+                            <div class="mastery-level">
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-15" id="mastery-15-1">
+                                    <label for="mastery-15-1">一般</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-15" id="mastery-15-2">
+                                    <label for="mastery-15-2">良好</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-15" id="mastery-15-3" checked>
+                                    <label for="mastery-15-3">熟练</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="knowledge-item">
+                            <div class="editable-cell">
+                                <input type="text" value="初步几何（线与角）">
+                            </div>
+                            <div class="mastery-level">
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-16" id="mastery-16-1">
+                                    <label for="mastery-16-1">一般</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-16" id="mastery-16-2" checked>
+                                    <label for="mastery-16-2">良好</label>
+                                </div>
+                                <div class="level-option">
+                                    <input type="radio" name="mastery-16" id="mastery-16-3">
+                                    <label for="mastery-16-3">熟练</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="advice-section">
+                <h3><i class="fas fa-lightbulb"></i> 学习建议与指导</h3>
+                
+                <div class="advice-item">
+                    <i class="fas fa-1"></i>
+                    <h4>计算能力强化</h4>
+                    <div class="editable-text">
+                        <textarea>重点加强去括号能力和混合运算能力专项训练，坚持每日15分钟递进训练：从基础题开始，连续两次全对后再进阶</textarea>
+                    </div>
+                </div>
+                
+                <div class="advice-item">
+                    <i class="fas fa-2"></i>
+                    <h4>薄弱环节突破</h4>
+                    <div class="editable-text">
+                        <textarea>需重点关注整式化简和一元一次方程计算（去分母）的错题整理，建立错题本定期复盘易错点</textarea>
+                    </div>
+                </div>
+                
+                <div class="advice-item">
+                    <i class="fas fa-3"></i>
+                    <h4>压轴题训练计划</h4>
+                    <div class="editable-text">
+                        <textarea>建议每周完成3道动态问题类压轴题，注重解题思路分析而非单纯答案，提高解决复杂问题的能力</textarea>
+                    </div>
+                </div>
+                
+                <div class="advice-item">
+                    <i class="fas fa-4"></i>
+                    <h4>学习习惯优化</h4>
+                    <div class="editable-text">
+                        <textarea>规范解方程步骤书写，避免跳步；切勿死记硬背，要真正理解抽象的概念、公式和定理</textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="teacher-message">
+                <h3><i class="fas fa-comment-dots"></i> 李老师寄语</h3>
+                
+                <div class="editable-text">
+                    <textarea>季陶宇同学在有理数部分表现优秀，特别是数轴的动点问题和绝对值的几何意义掌握熟练。但在代数式与整式部分，特别是整式化简和一元一次方程计算方面需要加强。
+
+初中数学不同于小学数学，要逐渐建立起代数和列方程去解决数学问题的习惯。不要忽视基础，优先理解好知识点，盲目刷题只会南辕北辙。
+
+希望你继续保持对数学的热情，重点突破整式化简和一元一次方程计算，加强压轴题的训练。相信通过系统训练，你的数学能力一定会有质的飞跃！</textarea>
+                </div>
+                
+                <div class="signature">
+                    <div class="teacher">李老师</div>
+                    <div class="date">2025年8月</div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="action-btn btn-primary" onclick="saveReport()">
+                    <i class="fas fa-save"></i> 保存报告
+                </button>
+                <button class="action-btn btn-secondary" onclick="resetReport()">
+                    <i class="fas fa-redo"></i> 重置报告
+                </button>
+                <button class="action-btn btn-secondary" onclick="printReport()">
+                    <i class="fas fa-print"></i> 打印报告
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2025 理科小升初规划营 | 助力每一位学员实现梦想</p>
+            <p>结业报告编号：<span id="report-id">JTY-202508-001</span></p>
+        </div>
+    </div>
+
+    <script>
+        // 更新学员姓名显示
+        document.getElementById('student-name').addEventListener('input', function() {
+            updateReportId();
+        });
+        
+        document.getElementById('student-grade').addEventListener('input', updateReportId);
+        document.getElementById('student-rating').addEventListener('input', updateReportId);
+        
+        // 更新报告编号
+        function updateReportId() {
+            const name = document.getElementById('student-name').value;
+            const grade = document.getElementById('student-grade').value;
+            const rating = document.getElementById('student-rating').value;
+            
+            // 生成简写ID：姓氏首字母 + 年级 + 评级
+            const shortId = name.charAt(0) + grade.substring(0, 2) + rating;
+            const reportId = `${shortId}-${new Date().getFullYear()}08-001`;
+            
+            document.getElementById('report-id').textContent = reportId;
+        }
+        
+        // 为所有输入字段添加事件监听器
+        const inputs = document.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.style.backgroundColor = 'rgba(255, 255, 255, 0.7)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.style.backgroundColor = '';
+            });
+        });
+        
+        // 保存报告功能
+        function saveReport() {
+            alert('报告已保存！在实际应用中，这里会实现数据存储功能。');
+            // 在实际应用中，这里可以添加AJAX请求保存数据
+        }
+        
+        // 重置报告功能
+        function resetReport() {
+            if(confirm('确定要重置报告内容吗？所有编辑将丢失。')) {
+                location.reload();
+            }
+        }
+        
+        // 打印报告功能
+        function printReport() {
+            window.print();
+        }
+        
+        // 初始化报告ID
+        updateReportId();
+    </script>
+</body>
+</html>
